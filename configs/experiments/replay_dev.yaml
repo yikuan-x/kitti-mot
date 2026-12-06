@@ -1,0 +1,30 @@
+# Replays the saved dev candidates (pre-NMS, score >= 0.1) of the FP16 engine: NMS and tracker experiments without the GPU.
+# Used by tools/run_experiment.py with --set overrides; dev = training_minus_val only.
+run_id: replay
+output_dir: outputs/exp/replay
+overwrite: false
+data:
+  seqmap: data/trackeval/gt/kitti/kitti_2d_box_train/evaluate_tracking.seqmap.training_minus_val
+detector:
+  source: cand_cache
+  cache_dir: outputs/dev_candidates_fp16/cand_cache
+  score_thr: 0.3
+  nms_thr: 0.45
+  nms_iou_type: iou
+  nms_method: greedy
+  soft_sigma: 0.5
+  soft_score_thr: 0.1
+  label_policy: all80
+  max_det: 300
+tracker:
+  enabled: true
+  filter: kf
+  min_hits: 3
+  max_age: 15
+  match_iou_threshold: 0.3
+  det_score_thr: 0.0
+  process_noise_scale: 1.0
+  measurement_noise_scale: 1.0
+output:
+  save_detections: true
+  save_timing: true

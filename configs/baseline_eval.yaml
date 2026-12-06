@@ -1,0 +1,31 @@
+# Pre-specified BASELINE for the final-vs-baseline comparison on val: the untuned defaults used since the first dev run
+# (greedy IoU-NMS 0.45, score 0.3, KF with unit noise scales, match IoU 0.3, min_hits 3, max_age 15). No value here was tuned.
+# Run once, AFTER configs/final_eval.yaml had been evaluated (disclosed in docs/results.md).
+#   ./build/mot_run --config configs/baseline_eval.yaml
+run_id: baseline_val
+output_dir: outputs/baseline_val
+overwrite: false
+data:
+  seqmap: data/trackeval/gt/kitti/kitti_2d_box_train/evaluate_tracking.seqmap.val
+detector:
+  source: trt
+  engine: models/yolox_s_fp16.engine
+  score_thr: 0.3
+  nms_thr: 0.45
+  nms_iou_type: iou
+  nms_method: greedy
+  label_policy: all80
+  max_det: 300
+  warmup: 3
+tracker:
+  enabled: true
+  filter: kf
+  min_hits: 3
+  max_age: 15
+  match_iou_threshold: 0.3
+  det_score_thr: 0.0
+  process_noise_scale: 1.0
+  measurement_noise_scale: 1.0
+output:
+  save_detections: true
+  save_timing: true

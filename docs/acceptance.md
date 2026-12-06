@@ -57,6 +57,8 @@ The current machine retains pre-existing WSL Linux NVIDIA packages and multiple 
 
 ## Future work, not accepted as implemented
 
+> Update 2026-12-06: the historical statement below describes the lesson 1–2 milestone. Lessons 3–5 (C++ project, tracker, evaluation) now exist in the working tree with their own evidence; they are **not yet independently reviewed or committed** — see [homework-coverage.md](homework-coverage.md) and [results.md](results.md). INT8 calibration remains unimplemented.
+
 No C++ executable/CMake project, detector preprocessing/postprocessing integration, tracker, end-to-end video pipeline, project KITTI AP/HOTA, INT8 calibration or real-frame FP32/FP16 accuracy evaluation exists yet. Future work should first establish the image/tensor contract and numerical consistency, then add tracking and dev/eval measurement. No CIWT reference score should be used as a project result.
 
 Course slides and upstream payloads are not committed. Template redistribution rights have not been inferred; remote handoff is intended to be private and still requires explicit creation/push approval.

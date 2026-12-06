@@ -1,0 +1,22 @@
+# One TensorRT pass over the 12 dev sequences that saves the PRE-NMS candidates (score >= 0.1).
+# NMS / tracker experiments then replay these candidates (detector.source: cand_cache) without re-running the GPU.
+#   ./build/mot_run --config configs/dev_candidates_fp32.yaml
+run_id: dev_candidates_fp32
+output_dir: outputs/dev_candidates_fp32
+overwrite: false
+data:
+  seqmap: data/trackeval/gt/kitti/kitti_2d_box_train/evaluate_tracking.seqmap.training_minus_val
+detector:
+  source: trt
+  engine: models/yolox_s_fp32.engine
+  score_thr: 0.1          # lowest score any experiment may use (second-stage association needs 0.1)
+  nms_thr: 0.45
+  nms_iou_type: iou
+  nms_method: greedy
+  label_policy: all80
+  max_det: 300
+  warmup: 3
+output:
+  save_detections: true
+  save_candidates: true
+  save_timing: true
