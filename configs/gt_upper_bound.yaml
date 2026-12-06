@@ -1,0 +1,28 @@
+# GT upper bound (course s5 p12-13): ground-truth Car/Pedestrian boxes are the detections, the ids come from OUR tracker.
+# No engine / GPU needed.  dev = training_minus_val (12 sequences, 5027 frames).
+#   ./build/mot_run --config configs/gt_upper_bound.yaml
+#   python scripts/prepare_trackeval.py --tracker gt_kf --results outputs/gt_kf
+#   bash scripts/run_trackeval.sh training_minus_val gt_kf
+run_id: gt_kf
+output_dir: outputs/gt_kf
+overwrite: false
+
+data:
+  seqmap: data/trackeval/gt/kitti/kitti_2d_box_train/evaluate_tracking.seqmap.training_minus_val
+
+detector:
+  source: gt            # labels are read from label_root; Van / Person_sitting / DontCare are NOT fed to the tracker
+  score_thr: 0.3
+
+tracker:
+  enabled: true
+  filter: kf
+  min_hits: 3
+  max_age: 15
+  match_iou_threshold: 0.3
+  process_noise_scale: 1.0
+  measurement_noise_scale: 1.0
+
+output:
+  save_detections: true
+  save_timing: true

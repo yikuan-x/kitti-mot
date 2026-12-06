@@ -1,0 +1,24 @@
+# Layered consistency check, step 2b/3 (course s3 p15-16): three dev sequences, detector only, no tracker.
+# Run from the repository root:  ./build/mot_run --config configs/consistency_fp32.yaml
+run_id: consistency_fp32
+output_dir: outputs/consistency_fp32
+overwrite: false
+
+data:
+  seqmap: data/trackeval/gt/kitti/kitti_2d_box_train/evaluate_tracking.seqmap.training_minus_val   # dev = 12 sequences
+  sequences: ["0000", "0012", "0017"]                                                                 # 154 + 78 + 145 = 377 frames
+
+detector:
+  source: trt
+  engine: models/yolox_s_fp32.engine
+  score_thr: 0.3
+  nms_thr: 0.45
+  nms_iou_type: iou
+  nms_method: greedy
+  label_policy: all80
+  max_det: 300
+  warmup: 3
+
+output:
+  save_detections: true
+  save_timing: true

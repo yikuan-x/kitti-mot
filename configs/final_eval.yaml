@@ -1,0 +1,39 @@
+# FROZEN configuration for the single final evaluation on val (9 sequences, 2981 frames).
+# Every number below was chosen on dev (training_minus_val) only: outputs/exp/results.jsonl, row "final_soft_std".
+#   NMS      Gaussian Soft-NMS, sigma 0.3, soft_score_thr 0.3     (dev sweep: nms_*, soft_*, final_*)
+#   tracker  KF, q=3, r=0.1, match IoU 0.2, single-stage          (dev sweep: q_*, r_*, iouthr_*, combo_*)
+# Do not edit after the freeze record (outputs/final/FREEZE.txt) has been written.
+#   ./build/mot_run --config configs/final_eval.yaml
+run_id: final_val
+output_dir: outputs/final_val
+overwrite: false
+
+data:
+  seqmap: data/trackeval/gt/kitti/kitti_2d_box_train/evaluate_tracking.seqmap.val
+
+detector:
+  source: trt
+  engine: models/yolox_s_fp16.engine
+  score_thr: 0.3
+  nms_thr: 0.45
+  nms_iou_type: iou
+  nms_method: soft
+  soft_sigma: 0.3
+  soft_score_thr: 0.3
+  label_policy: all80
+  max_det: 300
+  warmup: 3
+
+tracker:
+  enabled: true
+  filter: kf
+  min_hits: 3
+  max_age: 15
+  match_iou_threshold: 0.2
+  det_score_thr: 0.0
+  process_noise_scale: 3.0
+  measurement_noise_scale: 0.1
+
+output:
+  save_detections: true
+  save_timing: true
